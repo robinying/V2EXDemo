@@ -3,6 +3,7 @@ package com.robin.v2exdemo.viewmodel
 import androidx.lifecycle.viewModelScope
 import com.robin.v2exdemo.app.network.apiService
 import com.robin.v2exdemo.data.model.bean.NodeInfo
+import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.async
@@ -27,7 +28,12 @@ data class NodeUiState(
     val errorMessage: String? = null
 )
 
-class ShowViewModel : BaseViewModel() {
+class ShowViewModel(
+    private val nodeSource: suspend (String) -> NodeInfo,
+    private val ioDispatcher: CoroutineDispatcher = Dispatchers.IO
+) : BaseViewModel() {
+
+    constructor() : this({ name -> apiService.getNodeInfo(name) })
 
     companion object {
         val NODE_NAMES = listOf("python", "android", "ios")
@@ -48,7 +54,7 @@ class ShowViewModel : BaseViewModel() {
                 NODE_NAMES.map { name ->
                     async {
                         name to runCatching {
-                            withContext(Dispatchers.IO) { apiService.getNodeInfo(name) }
+                            withContext(ioDispatcher) { nodeSource(name) }
                         }
                     }
                 }.awaitAll()

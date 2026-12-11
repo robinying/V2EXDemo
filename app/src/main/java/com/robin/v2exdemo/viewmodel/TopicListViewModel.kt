@@ -2,6 +2,7 @@ package com.robin.v2exdemo.viewmodel
 
 import androidx.lifecycle.viewModelScope
 import com.robin.v2exdemo.data.model.bean.HotBean
+import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -27,7 +28,9 @@ data class TopicListUiState(
 /**
  * 热门/最新主题列表的公共逻辑，子类只需提供数据源。
  */
-abstract class TopicListViewModel : BaseViewModel() {
+abstract class TopicListViewModel(
+    private val ioDispatcher: CoroutineDispatcher = Dispatchers.IO
+) : BaseViewModel() {
 
     private val _uiState = MutableStateFlow(TopicListUiState())
     val uiState: StateFlow<TopicListUiState> = _uiState.asStateFlow()
@@ -54,7 +57,7 @@ abstract class TopicListViewModel : BaseViewModel() {
         }
         refreshJob = viewModelScope.launch {
             runCatching {
-                withContext(Dispatchers.IO) { fetchTopics() }
+                withContext(ioDispatcher) { fetchTopics() }
             }.onSuccess { topics ->
                 _uiState.update { state ->
                     state.copy(
