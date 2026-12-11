@@ -1,60 +1,58 @@
 package com.robin.v2exdemo.ui.activity
 
-
 import android.os.Bundle
-import android.widget.Toast
-import androidx.activity.OnBackPressedCallback
-import androidx.navigation.Navigation
-import com.blankj.utilcode.util.LogUtils
-import com.blankj.utilcode.util.ToastUtils
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Modifier
 import com.robin.v2exdemo.R
-import com.robin.v2exdemo.app.base.BaseActivity
-import com.robin.v2exdemo.app.util.SettingUtil
-import com.robin.v2exdemo.app.util.StatusBarUtil
-import com.robin.v2exdemo.databinding.ActivityMainBinding
-import me.hgj.jetpackmvvm.base.viewmodel.BaseViewModel
-import me.hgj.jetpackmvvm.network.manager.NetState
+import com.robin.v2exdemo.ui.compose.AppNavHost
+import com.robin.v2exdemo.ui.compose.component.LocalSnackbarHostState
+import com.robin.v2exdemo.ui.theme.V2EXTheme
+import me.hgj.jetpackmvvm.network.manager.NetworkStateManager
+import androidx.compose.foundation.layout.Box
 
-class MainActivity : BaseActivity<BaseViewModel, ActivityMainBinding>() {
-    var exitTime = 0L
+/**
+ * 应用主界面容器，承载 Compose 导航图并监听网络状态。
+ */
+class MainActivity : ComponentActivity() {
 
-    override fun layoutId() = R.layout.activity_main
+    private val networkMessage = mutableStateOf<String?>(null)
 
-    override fun initView(savedInstanceState: Bundle?) {
-        StatusBarUtil.setColor(this, SettingUtil.getColor(this), 0)
-        onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
-            override fun handleOnBackPressed() {
-                //NavHost 尚未就绪时 findNavController 会抛异常，按主页逻辑处理避免崩溃
-                val nav = try {
-                    Navigation.findNavController(this@MainActivity, R.id.host_fragment)
-                } catch (e: IllegalStateException) {
-                    LogUtils.e("MainActivity", e)
-                    null
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
+        NetworkStateManager.instance.mNetworkStateCallback.observe(this) { netState ->
+            networkMessage.value = if (netState.isSuccess) {
+                getString(R.string.network_connected)
+            } else {
+                getString(R.string.network_disconnected)
+            }
+        }
+        setContent {
+            V2EXTheme {
+                val snackbarHostState = remember { SnackbarHostState() }
+                val message = networkMessage.value
+                LaunchedEffect(message) {
+                    if (message != null) {
+                        snackbarHostState.showSnackbar(message)
+                        networkMessage.value = null
+                    }
                 }
-                if (nav != null && nav.currentDestination?.id != null &&
-                    nav.currentDestination?.id != R.id.mainFragment
-                ) {
-                    //如果当前界面不是主页，那么直接调用返回即可
-                    nav.navigateUp()
-                } else {
-                    //是主页
-                    if (System.currentTimeMillis() - exitTime > 2000) {
-                        ToastUtils.showShort("再按一次退出程序")
-                        exitTime = System.currentTimeMillis()
-                    } else {
-                        finish()
+                Box(modifier = Modifier.fillMaxSize()) {
+                    CompositionLocalProvider(
+                        LocalSnackbarHostState provides snackbarHostState
+                    ) {
+                        AppNavHost(onFinish = ::finish)
                     }
                 }
             }
-        })
-    }
-
-    override fun onNetworkStateChanged(netState: NetState) {
-        super.onNetworkStateChanged(netState)
-        if (netState.isSuccess) {
-            Toast.makeText(applicationContext, "连上网了!", Toast.LENGTH_SHORT).show()
-        } else {
-            Toast.makeText(applicationContext, "怎么断网了!", Toast.LENGTH_SHORT).show()
         }
     }
 }

@@ -3,18 +3,13 @@ package com.robin.v2exdemo.app.util
 import android.content.Context
 import android.content.res.ColorStateList
 import android.graphics.Color
-import android.graphics.PorterDuff
 import android.graphics.drawable.GradientDrawable
 import android.graphics.drawable.StateListDrawable
-import android.os.Build
 import android.view.View
-import android.widget.ProgressBar
 import androidx.core.content.ContextCompat
 import com.blankj.utilcode.util.Utils
-import com.kingja.loadsir.core.LoadService
 import com.tencent.mmkv.MMKV
 import com.robin.v2exdemo.R
-import com.robin.v2exdemo.widget.loadCallBack.LoadingCallback
 import java.lang.reflect.InvocationTargetException
 import kotlin.math.roundToInt
 
@@ -158,18 +153,5 @@ object SettingUtil {
         val blue = Color.blue(color)
         return Color.argb(alpha, red, green, blue)
     }
-
-    /**
-     * 设置loading的颜色 加载布局
-     */
-    fun setLoadingColor(color:Int,loadsir: LoadService<Any>) {
-        loadsir.setCallBack(LoadingCallback::class.java) { _, view ->
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
-                view.findViewById<ProgressBar>(R.id.loading_progress).indeterminateTintMode = PorterDuff.Mode.SRC_ATOP
-                view.findViewById<ProgressBar>(R.id.loading_progress).indeterminateTintList = getOneColorStateList(color)
-            }
-        }
-    }
-
 
 }

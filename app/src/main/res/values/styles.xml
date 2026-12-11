@@ -1,49 +1,21 @@
 <resources>
-    <!-- Base application theme. -->
-    <style name="AppTheme" parent="Theme.MaterialComponents.Light.NoActionBar.Bridge">
-        <!-- Customize your theme here. -->
+    <!-- 应用主题：Compose Material3 负责界面样式，XML 主题仅提供窗口背景与系统控件配色 -->
+    <style name="AppTheme" parent="Theme.Material3.DayNight.NoActionBar">
         <item name="colorPrimary">@color/colorPrimary</item>
         <item name="colorPrimaryDark">@color/colorPrimaryDark</item>
         <item name="colorAccent">@color/colorAccent</item>
-        <item name="md_corner_radius">12dp</item>
-        <item name="android:windowBackground">@color/white</item>
+        <item name="android:windowBackground">@color/windowBackground</item>
     </style>
 
-    <style name="FullscreenTheme" parent="Theme.AppCompat.Light.NoActionBar">
-        <!-- Customize your theme here. -->
+    <!-- 启动页全屏主题 -->
+    <style name="FullscreenTheme.Base" parent="Theme.Material3.DayNight.NoActionBar">
         <item name="colorPrimary">@color/colorPrimary</item>
         <item name="colorPrimaryDark">@color/colorPrimaryDark</item>
         <item name="colorAccent">@color/colorAccent</item>
-        <item name="android:windowBackground">@color/white</item>
-        <item name="android:windowTranslucentStatus">true</item>
-        <!--<item name="android:windowBackground">@mipmap/start_second</item>-->
+        <item name="android:windowBackground">@color/windowBackground</item>
     </style>
 
-    <style name="BottomNavTextAppearance" parent="TextAppearance.AppCompat.Caption">
-        <item name="android:textSize">12sp</item>
-    </style>
-
-    <style name="AppTheme.AppBarOverlay" parent="ThemeOverlay.AppCompat.Dark.ActionBar" />
-
-    <style name="AppTheme.PopupOverlay" parent="ThemeOverlay.AppCompat.Light" />
-    <!-- 自定义Dialog主题 考虑到好像就一个dialog，就没集成BottomSheet了 -->
-    <style name="BottomDialogStyle" parent="@android:style/Theme.Dialog">
-        <item name="android:windowNoTitle">true</item>
-        <item name="android:windowBackground">@android:color/white</item>
-        <item name="android:windowAnimationStyle">@style/BottomDialogAnimation</item>
-    </style>
-    <!-- 自定义Dialog动画 -->
-    <style name="BottomDialogAnimation">
-        <item name="android:windowEnterAnimation">@anim/push_bottom_in</item>
-        <item name="android:windowExitAnimation">@anim/push_bottom_out</item>
-    </style>
-
-    <style name="viewLine">
-        <item name="android:layout_height">0.5dp</item>
-        <item name="android:layout_width">match_parent</item>
-        <item name="android:background">@color/gray</item>
-    </style>
-
+    <style name="FullscreenTheme" parent="FullscreenTheme.Base" />
 
     <!--*********************************************
     *                  GuideCaseView                *

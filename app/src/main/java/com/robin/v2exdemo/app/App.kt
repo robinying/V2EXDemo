@@ -4,19 +4,11 @@ import androidx.multidex.MultiDex
 import cat.ereza.customactivityoncrash.config.CaocConfig
 import com.blankj.utilcode.util.Utils
 import com.didichuxing.doraemonkit.DoraemonKit
-import com.kingja.loadsir.callback.SuccessCallback
-import com.kingja.loadsir.core.LoadSir
 import com.robin.v2exdemo.BuildConfig
-import com.robin.v2exdemo.R
 import com.robin.v2exdemo.app.ext.getProcessName
 import com.robin.v2exdemo.app.util.ConstantUtil
 import com.robin.v2exdemo.ui.activity.ErrorActivity
 import com.robin.v2exdemo.ui.activity.SplashActivity
-import com.robin.v2exdemo.widget.loadCallBack.EmptyCallback
-import com.robin.v2exdemo.widget.loadCallBack.ErrorCallback
-import com.robin.v2exdemo.widget.loadCallBack.LoadingCallback
-import com.scwang.smart.refresh.header.BezierRadarHeader
-import com.scwang.smart.refresh.layout.SmartRefreshLayout
 import com.tencent.bugly.Bugly
 import com.tencent.bugly.crashreport.CrashReport
 import com.tencent.mmkv.MMKV
@@ -34,13 +26,6 @@ class App : BaseApp() {
 
     companion object {
         lateinit var instance: App
-
-        init {
-            SmartRefreshLayout.setDefaultRefreshHeaderCreator { context, layout ->
-                layout.setPrimaryColorsId(R.color.colorPrimary, R.color.white)
-                BezierRadarHeader(context)
-            }
-        }
     }
 
     override fun onCreate() {
@@ -51,13 +36,6 @@ class App : BaseApp() {
         //DoraemonKit初始化
         DoraemonKit.disableUpload()
         DoraemonKit.install(this, "0bc13675df914f83e5a3b03af5dde387")
-        //界面加载管理 初始化
-        LoadSir.beginBuilder()
-            .addCallback(LoadingCallback())//加载
-            .addCallback(ErrorCallback())//错误
-            .addCallback(EmptyCallback())//空
-            .setDefaultCallback(SuccessCallback::class.java)//设置默认加载状态页
-            .commit()
         //初始化Bugly
         val context = applicationContext
         // 获取当前包名
