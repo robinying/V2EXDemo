@@ -48,3 +48,6 @@ key/
 
 # 本地审查文档不入库
 docs/
+
+# Serena 工具的本地索引目录
+.serena/
