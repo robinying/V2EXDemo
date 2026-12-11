@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.ErrorOutline
 import androidx.compose.material.icons.rounded.MoreVert
 import androidx.compose.material3.DropdownMenu
@@ -42,8 +43,10 @@ import com.robin.v2exdemo.ui.compose.component.MessageState
 import com.robin.v2exdemo.widget.opengl.AirHockeyRender
 import com.robin.v2exdemo.widget.opengl.BasicShapeRender
 import com.robin.v2exdemo.widget.opengl.GLOneRender
+import com.robin.v2exdemo.widget.opengl.graph.Circle
 import com.robin.v2exdemo.widget.opengl.graph.Line
 import com.robin.v2exdemo.widget.opengl.graph.Point
+import com.robin.v2exdemo.widget.opengl.graph.Polygon
 import com.robin.v2exdemo.widget.opengl.graph.Rectangle
 
 /** 持有 GLSurfaceView 引用，供生命周期与菜单操作使用。 */
@@ -176,13 +179,14 @@ fun BasicGraphScreen(title: String, onBack: () -> Unit) {
     }
     val holder = remember { GlViewHolder() }
     var menuExpanded by remember { mutableStateOf(false) }
+    var selectedShape by remember { mutableStateOf<Class<out com.robin.v2exdemo.widget.opengl.BaseShape>>(Line::class.java) }
     val shapes = remember {
         listOf(
             GraphShape(R.string.graph_point, Point::class.java),
             GraphShape(R.string.graph_line, Line::class.java),
-            GraphShape(R.string.graph_circle, Point::class.java),
+            GraphShape(R.string.graph_circle, Circle::class.java),
             GraphShape(R.string.graph_rectangle, Rectangle::class.java),
-            GraphShape(R.string.graph_polygon, Point::class.java)
+            GraphShape(R.string.graph_polygon, Polygon::class.java)
         )
     }
 
@@ -206,8 +210,17 @@ fun BasicGraphScreen(title: String, onBack: () -> Unit) {
                 shapes.forEach { shape ->
                     DropdownMenuItem(
                         text = { Text(stringResource(shape.titleRes)) },
+                        trailingIcon = {
+                            if (selectedShape == shape.clazz) {
+                                Icon(
+                                    imageVector = Icons.Rounded.Check,
+                                    contentDescription = null
+                                )
+                            }
+                        },
                         onClick = {
                             menuExpanded = false
+                            selectedShape = shape.clazz
                             renderer.setShape(shape.clazz)
                             holder.view?.requestRender()
                         }

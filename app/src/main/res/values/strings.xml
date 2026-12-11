@@ -47,11 +47,11 @@
     <string name="graph_polygon">Polygon</string>
 
     <string name="gl_demo_basic">基本使用</string>
-    <string name="gl_demo_basic_desc">清屏与视口的基础渲染</string>
+    <string name="gl_demo_basic_desc">旋转三角形的渲染与颜色动画</string>
     <string name="gl_demo_air_hockey">空气曲棍球绘制</string>
     <string name="gl_demo_air_hockey_desc">绘制球桌、中线与球拍</string>
     <string name="gl_demo_basic_graph">基本图形绘制</string>
-    <string name="gl_demo_basic_graph_desc">点、线与矩形的绘制切换</string>
+    <string name="gl_demo_basic_graph_desc">点、线、圆、矩形与多边形的绘制切换</string>
 
     <string name="ui_demo_one">测试一</string>
     <string name="ui_demo_one_desc">OpenGL 基础渲染示例</string>

@@ -1,7 +1,10 @@
 attribute vec4 a_Position;
+uniform mat4 u_ModelMatrix;
+uniform mat4 u_ViewMatrix;
+uniform mat4 u_ProjectionMatrix;
 
 void main()
 {
-    gl_Position = a_Position;
-    gl_PointSize = 100.0;
+    gl_Position = u_ProjectionMatrix * u_ViewMatrix * u_ModelMatrix * a_Position;
+    gl_PointSize = 24.0;
 }
