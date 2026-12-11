@@ -14,9 +14,14 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.robin.v2exdemo.ui.compose.screen.AirHockeyScreen
 import com.robin.v2exdemo.ui.compose.screen.BasicGraphScreen
+import com.robin.v2exdemo.ui.compose.screen.CubeScreen
 import com.robin.v2exdemo.ui.compose.screen.GlDemoScreen
 import com.robin.v2exdemo.ui.compose.screen.GlOneScreen
+import com.robin.v2exdemo.ui.compose.screen.LightingScreen
 import com.robin.v2exdemo.ui.compose.screen.MainScreen
+import com.robin.v2exdemo.ui.compose.screen.TextureScreen
+import com.robin.v2exdemo.ui.compose.screen.TouchDragScreen
+import com.robin.v2exdemo.ui.compose.screen.VertexColorScreen
 import com.robin.v2exdemo.ui.compose.screen.UiListScreen
 import com.robin.v2exdemo.ui.compose.screen.WebScreen
 
@@ -28,6 +33,11 @@ object AppRoutes {
     const val GL_ONE = "glOne?title={title}"
     const val AIR_HOCKEY = "airHockey?title={title}"
     const val BASIC_GRAPH = "basicGraph?title={title}"
+    const val CUBE = "cube?title={title}"
+    const val TEXTURE = "texture?title={title}"
+    const val VERTEX_COLOR = "vertexColor?title={title}"
+    const val TOUCH_DRAG = "touchDrag?title={title}"
+    const val LIGHTING = "lighting?title={title}"
     const val WEB = "web?url={url}&title={title}"
 
     fun glOne(title: String) = "glOne?title=${Uri.encode(title)}"
@@ -35,6 +45,16 @@ object AppRoutes {
     fun airHockey(title: String) = "airHockey?title=${Uri.encode(title)}"
 
     fun basicGraph(title: String) = "basicGraph?title=${Uri.encode(title)}"
+
+    fun cube(title: String) = "cube?title=${Uri.encode(title)}"
+
+    fun texture(title: String) = "texture?title=${Uri.encode(title)}"
+
+    fun vertexColor(title: String) = "vertexColor?title=${Uri.encode(title)}"
+
+    fun touchDrag(title: String) = "touchDrag?title=${Uri.encode(title)}"
+
+    fun lighting(title: String) = "lighting?title=${Uri.encode(title)}"
 
     fun web(url: String, title: String) =
         "web?url=${Uri.encode(url)}&title=${Uri.encode(title)}"
@@ -105,7 +125,14 @@ fun AppNavHost(onFinish: () -> Unit) {
                 },
                 onOpenBasicGraph = { title ->
                     navController.navigate(AppRoutes.basicGraph(title))
-                }
+                },
+                onOpenCube = { title -> navController.navigate(AppRoutes.cube(title)) },
+                onOpenTexture = { title -> navController.navigate(AppRoutes.texture(title)) },
+                onOpenVertexColor = { title ->
+                    navController.navigate(AppRoutes.vertexColor(title))
+                },
+                onOpenTouchDrag = { title -> navController.navigate(AppRoutes.touchDrag(title)) },
+                onOpenLighting = { title -> navController.navigate(AppRoutes.lighting(title)) }
             )
         }
         composable(AppRoutes.GL_ONE, arguments = titleArguments) { backStackEntry ->
@@ -122,6 +149,36 @@ fun AppNavHost(onFinish: () -> Unit) {
         }
         composable(AppRoutes.BASIC_GRAPH, arguments = titleArguments) { backStackEntry ->
             BasicGraphScreen(
+                title = backStackEntry.arguments?.getString("title").orEmpty(),
+                onBack = { navController.navigateUp() }
+            )
+        }
+        composable(AppRoutes.CUBE, arguments = titleArguments) { backStackEntry ->
+            CubeScreen(
+                title = backStackEntry.arguments?.getString("title").orEmpty(),
+                onBack = { navController.navigateUp() }
+            )
+        }
+        composable(AppRoutes.TEXTURE, arguments = titleArguments) { backStackEntry ->
+            TextureScreen(
+                title = backStackEntry.arguments?.getString("title").orEmpty(),
+                onBack = { navController.navigateUp() }
+            )
+        }
+        composable(AppRoutes.VERTEX_COLOR, arguments = titleArguments) { backStackEntry ->
+            VertexColorScreen(
+                title = backStackEntry.arguments?.getString("title").orEmpty(),
+                onBack = { navController.navigateUp() }
+            )
+        }
+        composable(AppRoutes.TOUCH_DRAG, arguments = titleArguments) { backStackEntry ->
+            TouchDragScreen(
+                title = backStackEntry.arguments?.getString("title").orEmpty(),
+                onBack = { navController.navigateUp() }
+            )
+        }
+        composable(AppRoutes.LIGHTING, arguments = titleArguments) { backStackEntry ->
+            LightingScreen(
                 title = backStackEntry.arguments?.getString("title").orEmpty(),
                 onBack = { navController.navigateUp() }
             )

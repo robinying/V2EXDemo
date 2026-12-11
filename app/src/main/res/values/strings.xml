@@ -52,6 +52,17 @@
     <string name="gl_demo_air_hockey_desc">绘制球桌、中线与球拍</string>
     <string name="gl_demo_basic_graph">基本图形绘制</string>
     <string name="gl_demo_basic_graph_desc">点、线、圆、矩形与多边形的绘制切换</string>
+    <string name="gl_demo_cube">旋转立方体</string>
+    <string name="gl_demo_cube_desc">3D 透视投影、深度测试与六面体旋转</string>
+    <string name="gl_demo_texture">纹理贴图</string>
+    <string name="gl_demo_texture_desc">UV 坐标、纹理过滤与环绕方式</string>
+    <string name="gl_demo_vertex_color">顶点颜色渐变</string>
+    <string name="gl_demo_vertex_color_desc">逐顶点颜色插值的渐变矩形</string>
+    <string name="gl_demo_touch">触摸拖拽</string>
+    <string name="gl_demo_touch_desc">屏幕坐标映射到世界坐标并移动图形</string>
+    <string name="gl_demo_lighting">基础光照</string>
+    <string name="gl_demo_lighting_desc">面法线与平行光的 Lambert 漫反射</string>
+    <string name="gl_touch_hint">拖动屏幕移动圆形</string>
 
     <string name="ui_demo_one">测试一</string>
     <string name="ui_demo_one_desc">OpenGL 基础渲染示例</string>
